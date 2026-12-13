@@ -12,7 +12,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class DeliveryTest {
     @ParameterizedTest
-    @CsvSource({"factorial.mc,5,120","fibonacci.mc,10,55","gcd.mc,48 18,6","sum.mc,100,5050","nested-loops.mc,'',6","mutual-recursion.mc,'',true/false","scope-short-circuit.mc,'',9/5/false/true/14"})
+    @CsvSource({"factorial.mc,5,120","fibonacci.mc,10,55","gcd.mc,48 18,6",
+            "gcd.mc,42 0,42","gcd.mc,0 42,42",
+            "sum.mc,100,5050","nested-loops.mc,'',6","mutual-recursion.mc,'',true/false","scope-short-circuit.mc,'',9/5/false/true/14"})
     void bundledPrograms(String file,String input,String expected)throws Exception{
         String disk=Files.readString(Path.of("examples",file));assertEquals(disk,Examples.resource("/examples/"+file));
         List<Integer> values=input.isBlank()?List.of():Arrays.stream(input.split(" ")).map(Integer::parseInt).toList();
