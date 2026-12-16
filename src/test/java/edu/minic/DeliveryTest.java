@@ -16,7 +16,8 @@ class DeliveryTest {
             "fibonacci.mc,10,55","fibonacci.mc,0,0","fibonacci.mc,1,1",
             "gcd.mc,48 18,6",
             "gcd.mc,42 0,42","gcd.mc,0 42,42",
-            "sum.mc,100,5050","nested-loops.mc,'',6","mutual-recursion.mc,'',true/false","scope-short-circuit.mc,'',9/5/false/true/14"})
+            "sum.mc,0,0","sum.mc,1,1","sum.mc,100,5050",
+            "nested-loops.mc,'',6","mutual-recursion.mc,'',true/false","scope-short-circuit.mc,'',9/5/false/true/14"})
     void bundledPrograms(String file,String input,String expected)throws Exception{
         String disk=Files.readString(Path.of("examples",file));assertEquals(disk,Examples.resource("/examples/"+file));
         List<Integer> values=input.isBlank()?List.of():Arrays.stream(input.split(" ")).map(Integer::parseInt).toList();
