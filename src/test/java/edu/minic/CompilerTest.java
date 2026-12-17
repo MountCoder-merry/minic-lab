@@ -33,6 +33,12 @@ class CompilerTest {
     @Test void shortCircuitAndUnusedReturn() {
         output("int f(){return 5;}void w(){write(true);}int main(){f();w();write(false && read()>0);write(true || 1/0>0);return 0;}","true\nfalse\ntrue\n");
     }
+    @Test void runtimeShortCircuitPreservesInputOrder() {
+        String source = "int main(){bool flag=read()>0;write(flag && read()>0);"
+                + "write(flag || read()>0);write(read());return 0;}";
+        output(source, "false\nfalse\n42\n", 0, -1, 42);
+        output(source, "true\ntrue\n42\n", 1, 7, 42);
+    }
     @Test void diagnostics() {
         Map<String,String> cases = new LinkedHashMap<>();
         cases.put("int main(){write(x);return 0;}","未声明");
